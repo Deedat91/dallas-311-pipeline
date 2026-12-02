@@ -1,0 +1,8 @@
+CREATE WAREHOUSE dallas_wh
+    WITH WAREHOUSE_SIZE = 'XSMALL'
+        AUTO_SUSPEND = 60
+        AUTO_RESUME = TRUE;
+    
+CREATE DATABASE dallas_311;
+CREATE SCHEMA dallas_311.raw;
+CREATE SCHEMA dallas_311.analytics;
