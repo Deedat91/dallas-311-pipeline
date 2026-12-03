@@ -1,0 +1,16 @@
+name: dallas_311
+version: "1.0.0"
+profile: dallas_311
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  dallas_311:
+    staging:
+      +materialized: view    # light, always up to date
+    marts:
+      +materialized: table   # fast for Power BI to query

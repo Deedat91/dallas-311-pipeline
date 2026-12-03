@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    database: DALLAS_311
+    schema: RAW
+    description: Data loaded as-is from the Dallas Open Data API by extract/load_311.py
+    tables:
+      - name: service_requests
+        description: Dallas 311 service requests, all columns stored as text

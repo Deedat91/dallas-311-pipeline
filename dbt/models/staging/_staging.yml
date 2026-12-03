@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_service_requests
+    description: Cleaned 311 service requests, one row per request
+    columns:
+      - name: service_request_number
+        description: Unique ID for each request
+        tests:
+          - unique
+          - not_null
+      - name: created_at
+        description: When the request was created
+        tests:
+          - not_null

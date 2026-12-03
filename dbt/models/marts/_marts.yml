@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: fct_service_requests
+    description: One row per 311 service request with resolution measures
+    columns:
+      - name: service_request_number
+        tests:
+          - unique
+          - not_null
+      - name: request_type_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_request_type')
+              field: request_type_key
+      - name: created_date
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
+      - name: days_to_close
+        description: Days between created and closed (null if still open)
+
+  - name: dim_request_type
+    description: Request types and the department that handles them
+    columns:
+      - name: request_type_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_district
+    description: Dallas city council districts
+    columns:
+      - name: district_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: Calendar table for time-based analysis
+    columns:
+      - name: date_day
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,15 @@
+# Copy this to C:\Users\<you>\.dbt\profiles.yml and fill in your values.
+# The real profiles.yml lives OUTSIDE the repo, so it is never committed.
+dallas_311:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: ORGNAME-ACCOUNTNAME
+      user: PIPELINE_USER
+      private_key_path: "C:/Users/<you>/.snowflake/pipeline_key.p8"
+      role: PIPELINE_ROLE
+      warehouse: DALLAS_WH
+      database: DALLAS_311
+      schema: ANALYTICS
+      threads: 4
